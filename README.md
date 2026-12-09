@@ -3,7 +3,12 @@
 **Po-Yen Hsu and Mu-Yen Chen**  
 Department of Engineering Science, National Cheng Kung University, Tainan, Taiwan
 
-[**Read Supplementary Materials, Part I — Supporting Studies and Methods**](./main.pdf) · PDF · 18 pages
+## Supplementary materials
+
+| PDF | Pages | Contents |
+| --- | ---: | --- |
+| [Part I — Supporting Studies and Methods](./main.pdf) | 18 | Study design, recovery algorithms, experiments, and references |
+| [Part II — Detailed Tables and Replication Notes](./Part_II.pdf) | 32 | Tables S1–S53, Figures S1–S2, and Appendices A–C |
 
 ## Which service should recover first?
 
@@ -11,7 +16,7 @@ Two edge services fail, their demand counters stop updating, and only one checkp
 
 The study examines when calls from neighboring services reveal more than local history and how an agent can use a few completed recovery decisions to choose between graph and non-graph models. It also tests whether a better recovery order leads to earlier verified replies once inference, transfer, and startup time are included.
 
-## Reading guide
+## Part I · Supporting studies and methods
 
 Start with **Figure 1 on page 2** for the four studies. **Figure 3 on page 5** shows why sharing a transfer link can reverse which service should go first.
 
@@ -24,8 +29,21 @@ Start with **Figure 1 on page 2** for the four studies. **Figure 3 on page 5** s
 | How do transfer costs and cold starts affect client replies? | Sections V-E and V-F, pp. 10–14 · Figure 7 and Tables VIII–IX |
 | When does choosing an expert change the outcome? | Section V-G and Section VI, pp. 13–17 · Figure 8 |
 
+## Part II · Detailed results and replication notes
+
+For the final age-aware agent, start with **Table S48 on page S-28**. It compares the agent with fixed models and policies that fall back to local history when reports are delayed. **Tables S51–S53 on pages S-31–S-32** show what happened when actual processes exited and how much computation the policies required.
+
+| Question | Where to look in Part II |
+| --- | --- |
+| How were the original planning, ranking, and recovery experiments evaluated? | Tables S1–S22, pp. S-1–S-9 |
+| How do directed attention and the history gate affect a decision? | Figures S1–S2 and Tables S24–S25, pp. S-10–S-11 |
+| What changes under compound faults, missing reports, or unequal transfers? | Tables S26–S32, pp. S-12–S-14 |
+| Which features and calibration procedures were used? | Appendix A and Table S33, pp. S-15–S-19 |
+| How was the initial risk router trained and tested? | Appendix B and Tables S34–S47, pp. S-19–S-27 |
+| How sensitive is the final agent to the fraction of delayed reports? | Appendix C and Tables S48–S50, pp. S-28–S-30 |
+
 ## Interpreting the results
 
 **Deferred calls** measure the demand assigned to the service restored second. **Deadline misses** count requests that do not receive a verified reply in time. A better ordering can reduce deferred calls while startup or scoring delays still cause clients to miss their deadlines.
 
-This repository contains **Part I**. Its historical comparisons use the original context-based selector. The main article reports the paired evaluation of the final age-aware agent. References to Tables S1–S53 and Appendices A–C point to a separate Part II. Neither the article nor Part II is included here.
+The historical comparisons in Part I use the original context-based selector. Part II uses **V12** for the initial risk router and **V13** for the final age-aware agent. Numbered citations in Part II refer to the bibliography in Part I. The main article is separate from these two supplements.
