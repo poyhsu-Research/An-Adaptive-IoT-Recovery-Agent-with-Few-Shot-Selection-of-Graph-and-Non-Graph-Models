@@ -31,7 +31,14 @@ Start with **Figure 1 on page 2** for the four studies. **Figure 3 on page 5** s
 
 ## Part II · Detailed results and replication notes
 
-For the final age-aware agent, start with **Table S48 on page S-28**. It compares the agent with fixed models and policies that fall back to local history when reports are delayed. **Tables S51–S53 on pages S-31–S-32** show what happened when actual processes exited and how much computation the policies required.
+Start with **Table S48 on page S-28** for the comparison in Table V of the article. The study replays the same 807,090 service-pair decisions twice, once with current reports and once with reports delayed by one observation interval.
+
+- **Panel A** reports rates at both ages. The History row serves as a control in both comparison families.
+- **Panel B** groups policies that make the same delayed decisions as History on every pair. Their shared delayed rate is **24.457%**. The fresh gap shows how much the order changes deferred demand when current reports are available. In the equal mixture, the gap is half the fresh gap before rounding.
+
+The age-aware agent had the lowest weighted deferral in the prespecified 50:50 mixture (**23.283%**) and tied for the lowest rate at each age separately. The mixed reduction was 0.767 percentage points versus fixed ImputeFormer and 0.119 points versus the graph model with history fallback. The comparison with the MLP using the same fallback remained inconclusive.
+
+**Tables S51–S53 on pages S-31–S-32** report client replies and computational costs. The process-exit tests did not establish faster replies for the agent.
 
 | Question | Where to look in Part II |
 | --- | --- |
