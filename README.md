@@ -46,11 +46,19 @@ The age-aware agent had the lowest weighted deferral in the prespecified 50:50 m
 | How do directed attention and the history gate affect a decision? | Figures S1–S2 and Tables S24–S25, pp. S-10–S-11 |
 | What changes under compound faults, missing reports, or unequal transfers? | Tables S26–S32, pp. S-12–S-14 |
 | Which features and calibration procedures were used? | Appendix A and Table S33, pp. S-15–S-19 |
-| How was the initial risk router trained and tested? | Appendix B and Tables S34–S47, pp. S-19–S-27 |
+| How was the risk router trained and tested? | Appendix B and Tables S34–S47, pp. S-19–S-27 |
 | How sensitive is the final agent to the fraction of delayed reports? | Appendix C and Tables S48–S50, pp. S-28–S-30 |
 
 ## Interpreting the results
 
 **Deferred calls** measure the demand assigned to the service restored second. **Deadline misses** count requests that do not receive a verified reply in time. A better ordering can reduce deferred calls while startup or scoring delays still cause clients to miss their deadlines.
 
-The historical comparisons in Part I use the original context-based selector. Part II uses **V12** for the initial risk router and **V13** for the final age-aware agent. Numbered citations in Part II refer to the bibliography in Part I. The main article is separate from these two supplements.
+## Which policy does each experiment test?
+
+| Policy | Decision rule | Where it is evaluated |
+| --- | --- | --- |
+| **Binary agent** | Selects one expert for each of two context groups. For paired services, the groups depend on the gap between their historical demand totals. | Part I, Algorithm 2 and the historical comparisons. Part II, Tables S12–S22. |
+| **Risk router** | Estimates loss for each expert on each pair. It keeps the MLP unless switching lowers estimated risk by more than 0.05. | Part II, Appendix B, Tables S34–S47. |
+| **Age-aware agent** | Chooses the lowest-risk expert without a switching margin on fresh reports. With delayed reports, it uses local history. | Part II, Appendix C, Tables S48–S53. |
+
+Table S48 compares all three policies. The binary agent with matched labels and the age-aware agent without calibration are separate controls. Numbered citations in Part II refer to the bibliography in Part I. The main article is separate from these two supplements.
