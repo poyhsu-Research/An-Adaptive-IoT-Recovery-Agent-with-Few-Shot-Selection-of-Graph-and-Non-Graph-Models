@@ -36,7 +36,7 @@ Start with **Table S48 on page S-28** for the comparison in Table V of the artic
 - **Panel A** reports rates at both ages. The History row serves as a control in both comparison families.
 - **Panel B** groups policies that make the same delayed decisions as History on every pair. Their shared delayed rate is **24.457%**. The fresh gap shows how much the order changes deferred demand when current reports are available. In the equal mixture, the gap is half the fresh gap before rounding.
 
-The age-aware agent had the lowest weighted deferral in the prespecified 50:50 mixture (**23.283%**) and tied for the lowest rate at each age separately. The mixed reduction was 0.767 percentage points versus fixed ImputeFormer and 0.119 points versus the graph model with history fallback. The comparison with the MLP using the same fallback remained inconclusive.
+**Adaptive Agent (Ours)** had the lowest weighted deferral in the prespecified 50:50 mixture (**23.283%**) and tied for the lowest rate at each age separately. The mixed reduction was 0.767 percentage points versus fixed ImputeFormer and 0.119 points versus the graph model with history fallback. The comparison with the MLP using the same fallback remained inconclusive.
 
 **Tables S51–S53 on pages S-31–S-32** report client replies and computational costs. The process-exit tests did not establish faster replies for the agent.
 
@@ -47,7 +47,7 @@ The age-aware agent had the lowest weighted deferral in the prespecified 50:50 m
 | What changes under compound faults, missing reports, or unequal transfers? | Tables S26–S32, pp. S-12–S-14 |
 | Which features and calibration procedures were used? | Appendix A and Table S33, pp. S-15–S-19 |
 | How was the risk router trained and tested? | Appendix B and Tables S34–S47, pp. S-19–S-27 |
-| How sensitive is the final agent to the fraction of delayed reports? | Appendix C and Tables S48–S50, pp. S-28–S-30 |
+| How sensitive is Adaptive Agent (Ours) to the fraction of delayed reports? | Appendix C and Tables S48–S50, pp. S-28–S-30 |
 
 ## Interpreting the results
 
@@ -59,6 +59,6 @@ The age-aware agent had the lowest weighted deferral in the prespecified 50:50 m
 | --- | --- | --- |
 | **Binary agent** | Selects one expert for each of two context groups. For paired services, the groups depend on the gap between their historical demand totals. | Part I, Algorithm 2 and the historical comparisons. Part II, Tables S12–S22. |
 | **Risk router** | Estimates loss for each expert on each pair. It keeps the MLP unless switching lowers estimated risk by more than 0.05. | Part II, Appendix B, Tables S34–S47. |
-| **Age-aware agent** | Chooses the lowest-risk expert without a switching margin on fresh reports. With delayed reports, it uses local history. | Part II, Appendix C, Tables S48–S53. |
+| **Adaptive Agent (Ours)** | Chooses the lowest-risk expert without a switching margin on fresh reports. With delayed reports, it uses local history. | Part II, Appendix C, Tables S48–S53. |
 
-Table S48 compares all three policies. The binary agent with matched labels and the age-aware agent without calibration are separate controls. Numbered citations in Part II refer to the bibliography in Part I. The main article is separate from these two supplements.
+Table S48 compares all three policies. The binary agent with matched labels and **Adaptive Agent, no calibration** are separate controls. Numbered citations in Part II refer to the bibliography in Part I. The main article is separate from these two supplements.
